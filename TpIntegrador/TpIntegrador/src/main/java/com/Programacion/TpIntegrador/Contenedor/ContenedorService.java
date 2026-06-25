@@ -96,18 +96,23 @@ public class ContenedorService {
             throw new EstadoInvalidoException("Operación rechazada: El buque seleccionado no está disponible para embarques. Su estado actual es: " + buque.getEstado_operativo());
         }
 
+        // Se verifica que el puerto de destino del contenedor pertenezca a la lista de puertos que recorre el buque.
         boolean puertoRuta = buque.getRuta_comercial().contains(contenedor.getPuerto());
         if (!puertoRuta) {
             throw new ReglaNegocioException("Operación rechazada: El puerto de destino del contenedor (" + contenedor.getPuerto().getNombre() + ") no forma parte de la ruta comercial asignada al buque.");
         }
 
+        // Recupera todos los contenedores activos que ya están asignados a este buque en la base de datos.
         List<ContenedorEntity> contenedoresABordo = contenedorRepository.findAllByBuqueIdAndActivoTrue(buque.getId());
+
+        // Suma el tonelaje de cada contenedor a bordo para obtener el peso total actual.
         double pesoActualBuque = 0.0;
         for (ContenedorEntity c : contenedoresABordo)
         {
             pesoActualBuque += c.getPeso_toneladas();
         }
 
+        // Evalúa si el peso del nuevo contenedor supera la capacidad máxima permitida por el buque.
         if (pesoActualBuque + contenedor.getPeso_toneladas() > buque.getCapacidad_maxima_toneladas())
         {
             if (!contenedor.getCliente().getEs_vip()) {
@@ -115,7 +120,7 @@ public class ContenedorService {
             }
 
             double pesoMinimo = (pesoActualBuque + contenedor.getPeso_toneladas()) - buque.getCapacidad_maxima_toneladas();
-
+            //Busca un candidato que sea compatible paraluego desalojarlo
             ContenedorEntity candidatoDesembarcar = null;
             for (ContenedorEntity c : contenedoresABordo) {
 

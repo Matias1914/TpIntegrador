@@ -26,13 +26,11 @@ public class ClienteController {
     @GetMapping
     public ResponseEntity<List<ClienteResponseDto>> listClientes() {
         List<ClienteResponseDto> clientes = clienteService.listClientes();
-        return ResponseEntity.ok(clientes); // HTTP 200 OK
+        return ResponseEntity.ok(clientes);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ClienteResponseDto> updateCliente(
-            @PathVariable Long id,
-            @Valid @RequestBody ClienteRequestDto clienteRequestDto) {
+    public ResponseEntity<ClienteResponseDto> updateCliente(@PathVariable Long id, @Valid @RequestBody ClienteRequestDto clienteRequestDto) {
         ClienteResponseDto clienteActualizado = clienteService.updateCliente(id, clienteRequestDto);
         return ResponseEntity.ok(clienteActualizado);
     }
@@ -40,6 +38,6 @@ public class ClienteController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteCliente(@PathVariable Long id) {
         clienteService.delete(id);
-        return ResponseEntity.noContent().build(); // HTTP 204 No Content (es la mejor práctica para deletes exitosos sin cuerpo)
+        return ResponseEntity.noContent().build();
     }
 }

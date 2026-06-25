@@ -21,27 +21,25 @@ public class PuertoController {
     @PostMapping
     public ResponseEntity<PuertoResponseDto> create(@Valid @RequestBody PuertoRequestDto puertoRequestDto) {
         PuertoResponseDto nuevoPuerto = puertoService.create(puertoRequestDto);
-        return new ResponseEntity<>(nuevoPuerto, HttpStatus.CREATED); // HTTP 201 Created
+        return new ResponseEntity<>(nuevoPuerto, HttpStatus.CREATED);
     }
 
     @GetMapping
     public ResponseEntity<List<PuertoResponseDto>> listPuertos() {
         List<PuertoResponseDto> puertos = puertoService.listPuertos();
-        return ResponseEntity.ok(puertos); // HTTP 200 OK
+        return ResponseEntity.ok(puertos);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<PuertoResponseDto> updatePuerto(
-            @PathVariable Long id,
-            @Valid @RequestBody PuertoRequestDto puertoRequestDto) {
+    public ResponseEntity<PuertoResponseDto> updatePuerto(@PathVariable Long id, @Valid @RequestBody PuertoRequestDto puertoRequestDto) {
         PuertoResponseDto puertoActualizado = puertoService.updatePuerto(id, puertoRequestDto);
-        return ResponseEntity.ok(puertoActualizado); // HTTP 200 OK
+        return ResponseEntity.ok(puertoActualizado);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         puertoService.delete(id);
-        return ResponseEntity.noContent().build(); // HTTP 204 No Content (ideal para bajas lógicas/físicas exitosas)
+        return ResponseEntity.noContent().build();
     }
 
 }

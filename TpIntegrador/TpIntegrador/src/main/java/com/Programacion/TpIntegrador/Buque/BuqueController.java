@@ -30,18 +30,15 @@ public class BuqueController {
 
 
     @PutMapping("/{id}")
-    public ResponseEntity<BuqueResponseDto> updateBuque(
-            @PathVariable Long id,
-            @Valid @RequestBody BuqueRequestDto buqueRequestDto) {
+    public ResponseEntity<BuqueResponseDto> updateBuque(@PathVariable Long id, @Valid @RequestBody BuqueRequestDto buqueRequestDto) {
         BuqueResponseDto buqueActualizado = buqueService.updateBuque(id, buqueRequestDto);
         return ResponseEntity.ok(buqueActualizado);
     }
 
-    // 4. Baja Lógica (DELETE) -> El servicio cambia el flag interno a false
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         buqueService.delete(id);
-        // Retornamos 204 No Content porque la eliminación fue exitosa pero no devuelve cuerpo
         return ResponseEntity.noContent().build();
     }
 }
+

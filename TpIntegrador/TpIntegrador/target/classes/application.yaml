@@ -3,7 +3,7 @@ spring:
     name: TpIntegrador
 
   datasource:
-    url: jdbc:mysql://localhost:3306/TPIntegrador?createDatabaseIfNotExist=true&serverTimezone=UTC
+    url: jdbc:mysql://localhost:3306/tpintegrador?createDatabaseIfNotExist=true&serverTimezone=UTC
     username: root
     password: 191203
     driver-class-name: com.mysql.cj.jdbc.Driver
