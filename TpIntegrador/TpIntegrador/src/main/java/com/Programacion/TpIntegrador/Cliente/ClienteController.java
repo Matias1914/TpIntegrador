@@ -20,24 +20,24 @@ public class ClienteController {
     @PostMapping
     public ResponseEntity<ClienteResponseDto> create(@Valid @RequestBody ClienteRequestDto clienteRequestDto) {
         ClienteResponseDto nuevoCliente = clienteService.create(clienteRequestDto);
-        return new ResponseEntity<>(nuevoCliente, HttpStatus.CREATED);
+        return ResponseEntity.status(HttpStatus.CREATED).body(nuevoCliente);
     }
 
     @GetMapping
     public ResponseEntity<List<ClienteResponseDto>> listClientes() {
         List<ClienteResponseDto> clientes = clienteService.listClientes();
-        return ResponseEntity.ok(clientes);
+        return ResponseEntity.status(HttpStatus.OK).body(clientes);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<ClienteResponseDto> updateCliente(@PathVariable Long id, @Valid @RequestBody ClienteRequestDto clienteRequestDto) {
         ClienteResponseDto clienteActualizado = clienteService.updateCliente(id, clienteRequestDto);
-        return ResponseEntity.ok(clienteActualizado);
+        return ResponseEntity.status(HttpStatus.OK).body(clienteActualizado);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteCliente(@PathVariable Long id) {
         clienteService.delete(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }

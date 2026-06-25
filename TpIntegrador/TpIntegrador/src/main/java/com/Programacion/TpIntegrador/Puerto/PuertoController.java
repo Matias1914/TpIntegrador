@@ -21,25 +21,25 @@ public class PuertoController {
     @PostMapping
     public ResponseEntity<PuertoResponseDto> create(@Valid @RequestBody PuertoRequestDto puertoRequestDto) {
         PuertoResponseDto nuevoPuerto = puertoService.create(puertoRequestDto);
-        return new ResponseEntity<>(nuevoPuerto, HttpStatus.CREATED);
+        return ResponseEntity.status(HttpStatus.CREATED).body(nuevoPuerto);
     }
 
     @GetMapping
     public ResponseEntity<List<PuertoResponseDto>> listPuertos() {
         List<PuertoResponseDto> puertos = puertoService.listPuertos();
-        return ResponseEntity.ok(puertos);
+        return ResponseEntity.status(HttpStatus.OK).body(puertos);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<PuertoResponseDto> updatePuerto(@PathVariable Long id, @Valid @RequestBody PuertoRequestDto puertoRequestDto) {
         PuertoResponseDto puertoActualizado = puertoService.updatePuerto(id, puertoRequestDto);
-        return ResponseEntity.ok(puertoActualizado);
+        return ResponseEntity.status(HttpStatus.OK).body(puertoActualizado);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         puertoService.delete(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 
 }

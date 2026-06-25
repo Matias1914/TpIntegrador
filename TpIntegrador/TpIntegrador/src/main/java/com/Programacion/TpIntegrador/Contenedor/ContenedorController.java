@@ -21,30 +21,30 @@ public class ContenedorController {
     @PostMapping
     public ResponseEntity<ContenedorResponseDto> create(@Valid @RequestBody ContenedorRequestDto requestDto) {
         ContenedorResponseDto nuevoContenedor = contenedorService.create(requestDto);
-        return new ResponseEntity<>(nuevoContenedor, HttpStatus.CREATED);
+        return ResponseEntity.status(HttpStatus.CREATED).body(nuevoContenedor);
     }
 
     @GetMapping
     public ResponseEntity<List<ContenedorResponseDto>> listContenedores() {
         List<ContenedorResponseDto> contenedores = contenedorService.listContenedores();
-        return ResponseEntity.ok(contenedores);
+        return ResponseEntity.status(HttpStatus.OK).body(contenedores);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<ContenedorResponseDto> updateContenedor(@PathVariable Long id, @Valid @RequestBody ContenedorRequestDto requestDto) {
         ContenedorResponseDto contenedorActualizado = contenedorService.updateContenedor(id, requestDto);
-        return ResponseEntity.ok(contenedorActualizado);
+        return ResponseEntity.status(HttpStatus.OK).body(contenedorActualizado);
     }
 
     @PatchMapping("/{id}/embarcar")
     public ResponseEntity<ContenedorResponseDto> embarcar(@PathVariable Long id, @Valid @RequestBody ContenedorEmbaqueRequestDto requestDto) {
         ContenedorResponseDto contenedorEmbarcado = contenedorService.embarcar(id, requestDto);
-        return ResponseEntity.ok(contenedorEmbarcado);
+        return ResponseEntity.status(HttpStatus.OK).body(contenedorEmbarcado);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         contenedorService.delete(id);
-        return ResponseEntity.noContent().build(); // Retorna un estado 244 No Content que es estándar para DELETE exitosos
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }

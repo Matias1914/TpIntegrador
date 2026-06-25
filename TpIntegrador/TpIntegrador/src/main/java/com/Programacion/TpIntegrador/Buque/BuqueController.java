@@ -19,26 +19,26 @@ public class BuqueController {
     @PostMapping
     public ResponseEntity<BuqueResponseDto> create(@Valid @RequestBody BuqueRequestDto buqueRequestDto) {
         BuqueResponseDto nuevoBuque = buqueService.create(buqueRequestDto);
-        return new ResponseEntity<>(nuevoBuque, HttpStatus.CREATED);
+        return ResponseEntity.status(HttpStatus.CREATED).body(nuevoBuque);
     }
 
     @GetMapping
     public ResponseEntity<List<BuqueResponseDto>> listBuques() {
         List<BuqueResponseDto> buques = buqueService.listBuques();
-        return ResponseEntity.ok(buques);
+        return ResponseEntity.status(HttpStatus.OK).body(buques);
     }
 
 
     @PutMapping("/{id}")
     public ResponseEntity<BuqueResponseDto> updateBuque(@PathVariable Long id, @Valid @RequestBody BuqueRequestDto buqueRequestDto) {
         BuqueResponseDto buqueActualizado = buqueService.updateBuque(id, buqueRequestDto);
-        return ResponseEntity.ok(buqueActualizado);
+        return ResponseEntity.status(HttpStatus.OK).body(buqueActualizado);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         buqueService.delete(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }
 
